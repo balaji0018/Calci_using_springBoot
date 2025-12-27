@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Calculator</title>
+	</head>
+	<style>
+		/* 1. Center everything on the screen */
+		body {
+		    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		    background-color: #f0f2f5;
+		    display: flex;
+		    flex-direction: column;
+		    justify-content: center;
+		    align-items: center;
+		    height: 100vh;
+		    margin: 0;
+		}
+
+		/* 2. Style the form container (Card look) */
+		form {
+		    background-color: #ffffff;
+		    padding: 2rem;
+		    border-radius: 12px;
+		    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+		    width: 300px;
+		    display: flex;
+		    flex-direction: column;
+		}
+
+		/* 3. Style the Result Text */
+		p {
+		    font-size: 1.2rem;
+		    color: #333;
+		    margin: 0 0 1rem 0;
+		    text-align: center;
+		}
+
+		/* Highlight the actual result number */
+		p strong span {
+		    color: #007bff;
+		    font-size: 1.5rem;
+		}
+
+		/* Style the Error message (Red) */
+		p span {
+		    color: #dc3545;
+		}
+
+		/* 4. Inputs and Labels */
+		label {
+		    margin-bottom: 0.5rem;
+		    font-weight: 600;
+		    color: #555;
+		    font-size: 0.9rem;
+		}
+
+		input[type="text"] {
+		    padding: 10px;
+		    margin-bottom: 1.5rem;
+		    border: 1px solid #ddd;
+		    border-radius: 6px;
+		    font-size: 1rem;
+		    outline: none;
+		    transition: border-color 0.2s;
+		}
+
+		input[type="text"]:focus {
+		    border-color: #007bff;
+		}
+
+		/* 5. Button Grid Layout */
+		/* This targets the div wrapping the buttons to make a 2x2 grid */
+		form div {
+		    display: grid;
+		    grid-template-columns: 1fr 1fr;
+		    gap: 10px;
+		}
+
+		/* 6. General Button Styling */
+		button {
+		    padding: 12px;
+		    border: none;
+		    border-radius: 6px;
+		    font-size: 1rem;
+		    font-weight: bold;
+		    color: white;
+		    cursor: pointer;
+		    transition: transform 0.1s, opacity 0.2s;
+		}
+
+		button:hover {
+		    opacity: 0.9;
+		}
+
+		button:active {
+		    transform: scale(0.98);
+		}
+
+		/* 7. Specific Colors for Operations */
+		button[value="add"] { background-color: #28a745; } /* Green */
+		button[value="sub"] { background-color: #dc3545; } /* Red */
+		button[value="mul"] { background-color: #ffc107; color: #333; } /* Yellow */
+		button[value="div"] { background-color: #17a2b8; } /* Cyan */
+	        </style>
+	<body>
+		<p>Result: <strong><span th:text="${result}"></span></strong></p>
+		<p><span th:text = "${error}"></span></p>
+		<form action="http://localhost:8080/api/calculate">
+					<label>Enter Number 1:</label><input type="text" name = "num1"/>
+					<label>Enter Number 2:</label><input type="text" name = "num2"/>
+					<div>
+						<button type="submit" name="operation" value="add">ADD</button>
+						<button type="submit" name="operation" value="sub">Sub</button>
+						<button type="submit" name="operation" value="mul">Multiply</button>
+						<button type="submit" name="operation" value="div">Division</button>
+					</div>
+				</form>
+	</body>
+</html>

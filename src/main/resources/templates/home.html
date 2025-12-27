@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Calculator Home</title>
+	</head>
+	<style>
+				/* 1. Page Layout (Centering) */
+				body {
+					font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+					background-color: #eef2f5; /* Light gray background */
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					height: 100vh; /* Full viewport height */
+					margin: 0;
+				}
+
+				/* 2. The "Card" Container */
+				form {
+					background-color: #ffffff;
+					width: 320px;
+					padding: 2rem;
+					border-radius: 15px;
+					box-shadow: 0 10px 25px rgba(0,0,0,0.1); /* Soft shadow */
+					display: flex;
+					flex-direction: column;
+				}
+
+				/* 3. Title Styling (Optional, adding a header visual) */
+				form::before {
+					content: "Calculator";
+					font-size: 1.5rem;
+					font-weight: bold;
+					color: #333;
+					text-align: center;
+					margin-bottom: 1.5rem;
+					display: block;
+				}
+
+				/* 4. Inputs and Labels */
+				label {
+					font-size: 0.9rem;
+					color: #666;
+					margin-bottom: 5px;
+					font-weight: 600;
+				}
+
+				input[type="text"] {
+					padding: 12px;
+					margin-bottom: 15px;
+					border: 2px solid #e1e1e1;
+					border-radius: 8px;
+					font-size: 1rem;
+					outline: none;
+					transition: border-color 0.3s ease;
+				}
+
+				input[type="text"]:focus {
+					border-color: #4a90e2; /* Blue highlight on focus */
+				}
+
+				/* 5. Button Grid Container */
+				/* This selects the <div> wrapping the buttons */
+				form div {
+					display: grid;
+					grid-template-columns: 1fr 1fr; /* Two equal columns */
+					gap: 10px; /* Space between buttons */
+					margin-top: 10px;
+				}
+
+				/* 6. General Button Styling */
+				button {
+					padding: 12px;
+					border: none;
+					border-radius: 8px;
+					font-size: 1rem;
+					font-weight: bold;
+					color: white;
+					cursor: pointer;
+					transition: transform 0.1s, opacity 0.2s;
+				}
+
+				button:active {
+					transform: scale(0.96); /* Click effect */
+				}
+
+				button:hover {
+					opacity: 0.9;
+				}
+
+				/* 7. Specific Colors for Operations */
+				button[value="add"] { background-color: #4CAF50; } /* Green */
+				button[value="sub"] { background-color: #F44336; } /* Red */
+				button[value="mul"] { background-color: #FF9800; } /* Orange */
+				button[value="div"] { background-color: #2196F3; } /* Blue */
+
+			</style>
+	<body>
+		<form action="http://localhost:8080/api/calculate">
+			<label>Enter Number 1:</label><input type="text" name = "num1"/>
+			<label>Enter Number 2:</label><input type="text" name = "num2"/>
+			<div>
+				<button type="submit" name="operation" value="add">ADD</button>
+				<button type="submit" name="operation" value="sub">Sub</button>
+				<button type="submit" name="operation" value="mul">Multiply</button>
+				<button type="submit" name="operation" value="div">Division</button>
+			</div>
+		</form>
+	</body>
+</html>
